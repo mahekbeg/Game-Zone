@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Hi {{ session.name }}, ready to play?</h1>
+  <p>Pick a game below and add to your score.</p>
+  <span class="rank-badge">Your rank: #{{ rank }}</span>
+</section>
+
+<!-- STAT CARDS: numbers come from app.py (the "mine" and "rank" values) -->
+<div class="grid">
+  <div class="card stat"><div class="muted">Games played</div><div class="num">{{ mine.played }}</div></div>
+  <div class="card stat gold"><div class="muted">Total score</div><div class="num">{{ mine.total }}</div></div>
+  <div class="card stat green"><div class="muted">Best score</div><div class="num">{{ mine.best }}</div></div>
+  <div class="card stat pink"><div class="muted">Rank</div><div class="num">{{ rank }}</div></div>
+</div>
+
+<!-- GAME CARDS: each one is a link to a game -->
+<div class="grid">
+  <a class="card game-card" href="{{ url_for('rps') }}">
+    <div class="emoji">✊</div><h2>Rock Paper Scissors</h2><p class="muted">Quick rounds against the computer.</p></a>
+  <a class="card game-card" href="{{ url_for('difficulty') }}">
+    <div class="emoji">🔢</div><h2>Guess the Number</h2><p class="muted">Find the secret number in few tries.</p></a>
+</div>
+
+<div class="card">
+  <h2>Recent games</h2>
+  {% if recent %}
+  <table>
+    <tr><th>Game</th><th>Score</th><th>Played on</th></tr>
+    {% for r in recent %}
+    <tr><td>{{ r.game_name }}</td><td><span class="pill">{{ r.score }}</span></td><td>{{ r.played_on }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p class="muted">No games yet. Play your first game above.</p>
+  {% endif %}
+</div>
+{% endblock %}

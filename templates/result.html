@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block content %}
+<div class="card narrow center">
+  <div class="big-emoji">{{ r.emoji }}</div>
+  <h1>{{ r.title }}</h1>
+  <p>{{ r.detail }}</p>
+  <p>You scored <span class="pill">{{ r.score }}</span> in {{ r.game }}</p>
+  <a class="btn" href="{{ url_for(r.again) }}">Play again</a>
+  <a class="btn btn-light" href="{{ url_for('menu') }}">Dashboard</a>
+</div>
+{% endblock %}

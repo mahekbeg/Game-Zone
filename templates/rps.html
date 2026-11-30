@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Rock Paper Scissors{% endblock %}
+{% block content %}
+<div class="card center">
+  <h1>Rock Paper Scissors</h1>
+  <p class="muted">Tap your choice. Win = 10 points, draw = 5, lose = 0.</p>
+  <form method="post" class="choices">
+    {% for name, icon in choices.items() %}
+      <button class="choice" type="submit" name="choice" value="{{ name }}" title="{{ name|capitalize }}">{{ icon }}</button>
+    {% endfor %}
+  </form>
+</div>
+{% endblock %}

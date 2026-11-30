@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Choose difficulty{% endblock %}
+{% block content %}
+<h1 class="center">Choose a difficulty</h1>
+<p class="center muted">The computer will pick a secret number. A bigger range is harder.</p>
+<div class="grid">
+  {% for name, biggest in levels.items() %}
+  <a class="card game-card" href="{{ url_for('start_guess', level=name) }}">
+    <h2>{{ name|capitalize }}</h2><p class="muted">Number from 1 to {{ biggest }}</p></a>
+  {% endfor %}
+</div>
+{% endblock %}

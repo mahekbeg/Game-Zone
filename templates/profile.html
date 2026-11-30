@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>👤 {{ session.name }}</h1>
+  <p>Every game you have played is listed below.</p>
+</section>
+<div class="card" style="margin-top:18px">
+  <h2>Game history</h2>
+  {% if history %}
+  <table>
+    <tr><th>Game</th><th>Score</th><th>Played on</th></tr>
+    {% for h in history %}
+    <tr><td>{{ h.game_name }}</td><td><span class="pill">{{ h.score }}</span></td><td>{{ h.played_on }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p class="muted">Nothing here yet. <a href="{{ url_for('menu') }}">Play your first game</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Beat the computer. Top the leaderboard.</h1>
+  <p>Two quick games, one scoreboard. Create a player and start scoring.</p>
+  {% if session.player_id %}
+    <a class="btn btn-light" href="{{ url_for('menu') }}">Go to dashboard</a>
+  {% else %}
+    <a class="btn btn-light" href="{{ url_for('register') }}">Create player</a>
+    <a class="btn" href="{{ url_for('login') }}">Log in</a>
+  {% endif %}
+</section>
+<div class="grid">
+  <div class="card center"><div class="emoji">✊</div><h2>Rock Paper Scissors</h2>
+    <p class="muted">Win 10 points, draw 5.</p></div>
+  <div class="card center"><div class="emoji">🔢</div><h2>Guess the Number</h2>
+    <p class="muted">Fewer tries means more points.</p></div>
+</div>
+{% endblock %}

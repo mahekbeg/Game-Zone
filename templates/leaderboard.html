@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>🏅 Leaderboard</h1>
+  <p class="muted">Top 10 players by total score.</p>
+  {% if rows %}
+  <table>
+    <tr><th>#</th><th>Player</th><th>Total</th><th>Games</th><th>Best</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{% else %}{{ loop.index }}{% endif %}</td>
+      <td>{{ r.name }}</td><td><span class="pill">{{ r.total }}</span></td><td>{{ r.played }}</td><td>{{ r.best }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No scores yet. <a href="{{ url_for('menu') }}">Play a game</a> to get on the board.</p>
+  {% endif %}
+</div>
+{% endblock %}
